@@ -114,9 +114,13 @@ variable "default_node_pool_block" {
 variable "node_provisioning_profile_block" {
   description = "A node_provisioning_profile block as defined below."
   type = object({
-    default_node_pools = optional(string)
-    mode               = optional(string)
+    default_node_pools = optional(string, "Auto")
+    mode               = optional(string, "Manual")
   })
+  # default = {
+  #   default_node_pools = "Auto"
+  #   mode               = "Manual"
+  # }
 }
 
 variable "dns_prefix" {
