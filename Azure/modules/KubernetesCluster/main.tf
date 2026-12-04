@@ -19,7 +19,6 @@ resource "azurerm_kubernetes_cluster" "kubernetes_cluster" {
         for_each = default_node_pool.value.kubelet_config_block[*]
         content {
           allowed_unsafe_sysctls    = kubelet_config.value.allowed_unsafe_sysctls
-          container_log_max_line    = kubelet_config.value.container_log_max_line
           container_log_max_size_mb = kubelet_config.value.container_log_max_size_mb
           cpu_cfs_quota_enabled     = kubelet_config.value.cpu_cfs_quota_enabled
           cpu_cfs_quota_period      = kubelet_config.value.cpu_cfs_quota_period
@@ -71,8 +70,7 @@ resource "azurerm_kubernetes_cluster" "kubernetes_cluster" {
             }
           }
 
-          transparent_huge_page_defrag  = linux_os_config.value.transparent_huge_page_defrag
-          transparent_huge_page_enabled = linux_os_config.value.transparent_huge_page_enabled
+          transparent_huge_page_defrag = linux_os_config.value.transparent_huge_page_defrag
         }
       }
 
@@ -127,6 +125,14 @@ resource "azurerm_kubernetes_cluster" "kubernetes_cluster" {
       max_count        = default_node_pool.value.max_count
       min_count        = default_node_pool.value.min_count
       node_count       = default_node_pool.value.node_count
+    }
+  }
+
+  dynamic "node_provisioning_profile" {
+    for_each = var.node_provisioning_profile_block[*]
+    content {
+      default_node_pools = node_provisioning_profile.value.default_node_pools
+      mode               = node_provisioning_profile.value.mode
     }
   }
 

@@ -26,7 +26,6 @@ variable "default_node_pool_block" {
     host_group_id                 = optional(string)
     kubelet_config_block = optional(object({
       allowed_unsafe_sysctls    = optional(list(string))
-      container_log_max_line    = optional(number)
       container_log_max_size_mb = optional(string)
       cpu_cfs_quota_enabled     = optional(string)
       cpu_cfs_quota_period      = optional(string)
@@ -69,8 +68,7 @@ variable "default_node_pool_block" {
         vm_swappiness                      = optional(number)
         vm_vfs_cache_pressure              = optional(number)
       }), null)
-      transparent_huge_page_defrag  = optional(string)
-      transparent_huge_page_enabled = optional(string)
+      transparent_huge_page_defrag = optional(string)
     }), null)
     fips_enabled      = optional(bool)
     kubelet_disk_type = optional(string)
@@ -110,6 +108,14 @@ variable "default_node_pool_block" {
     max_count        = optional(number)
     min_count        = optional(number)
     node_count       = optional(number)
+  })
+}
+
+variable "node_provisioning_profile_block" {
+  description = "A node_provisioning_profile block as defined below."
+  type = object({
+    default_node_pools = optional(string)
+    mode               = optional(string)
   })
 }
 
