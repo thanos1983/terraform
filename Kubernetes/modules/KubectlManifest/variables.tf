@@ -79,8 +79,8 @@ variable "show_drift_values" {
 
 variable "mask_paths" {
   description = "Glob paths whose leaves are masked in the drift attribute regardless of show_drift_values."
-  type        = string
-  default     = null
+  type        = list(string)
+  default     = []
 }
 
 variable "drift_engine" {
