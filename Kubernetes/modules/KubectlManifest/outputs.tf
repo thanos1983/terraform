@@ -32,13 +32,3 @@ output "live_uid" {
   description = "Current uuid from Kubernetes."
   value       = kubectl_manifest.manifest.live_uid
 }
-
-output "yaml_incluster" {
-  description = "A fingerprint of the current yaml within Kubernetes."
-  value       = kubectl_manifest.manifest.yaml_incluster
-}
-
-output "live_manifest_incluster" {
-  description = "A fingerprint of the current manifest within Kubernetes."
-  value       = kubectl_manifest.manifest.live_manifest_incluster
-}
