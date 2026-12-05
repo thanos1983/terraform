@@ -6,7 +6,7 @@ variable "yaml_body" {
 variable "sensitive_fields" {
   description = "List of fields (dot-syntax) which are sensitive and should be obfuscated in output."
   type        = list(string)
-  default     = []
+  default     = ["data"]
 }
 
 variable "force_new" {
@@ -14,6 +14,16 @@ variable "force_new" {
   type        = bool
   validation {
     condition     = contains(["true", "false"], lower(tostring(var.force_new)))
+    error_message = "Parameter must be \"true\" or \"false\" boolean."
+  }
+  default = false
+}
+
+variable "upgrade_api_version" {
+  description = "When true, changing the apiVersion in yaml_body will update the resource in-place rather than forcing a delete and recreate."
+  type        = bool
+  validation {
+    condition     = contains(["true", "false"], lower(tostring(var.upgrade_api_version)))
     error_message = "Parameter must be \"true\" or \"false\" boolean."
   }
   default = false
@@ -61,6 +71,24 @@ variable "ignore_fields" {
   default     = []
 }
 
+variable "show_drift_values" {
+  description = "Controls how leaf values appear in the computed drift attribute."
+  type        = string
+  default     = null
+}
+
+variable "mask_paths" {
+  description = "Glob paths whose leaves are masked in the drift attribute regardless of show_drift_values."
+  type        = string
+  default     = null
+}
+
+variable "drift_engine" {
+  description = "Algorithm used to detect drift. client (default) compares the user's manifest to the live object client-side; fast (no extra API calls) but susceptible to false drift on arrays, server-side defaulting, and admission-webhook mutations."
+  type        = string
+  default     = null
+}
+
 variable "override_namespace" {
   description = "Override the namespace to apply the kubernetes resource to, ignoring any declared namespace in the yaml_body."
   type        = string
@@ -104,4 +132,10 @@ variable "wait_for_block" {
     })))
   }))
   default = []
+}
+
+variable "delete_cascade" {
+  description = "Background or Foreground are valid options."
+  type        = string
+  default     = null
 }
