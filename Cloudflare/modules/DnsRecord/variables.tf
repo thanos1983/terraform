@@ -68,6 +68,16 @@ variable "data" {
   default = null
 }
 
+variable "include_shadow_metadata" {
+  description = "Whether to include shadow metadata in the meta field of each record in the response."
+  type        = bool
+  validation {
+    condition     = contains(["true", "false"], lower(tostring(var.include_shadow_metadata)))
+    error_message = "Parameter must be 'true' or 'false'."
+  }
+  default = false
+}
+
 variable "priority" {
   description = "Required for MX, SRV and URI records; unused by other record types."
   type        = string

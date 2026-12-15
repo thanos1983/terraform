@@ -22,6 +22,7 @@ module "cloudflare_dns_record_<project>" {
 - comment (Optional)
 - content (Optional)
 - data (Optional)
+- include_shadow_metadata (Optional)
 - priority (Optional)
 - proxied (Optional)
 - settings (Optional)
