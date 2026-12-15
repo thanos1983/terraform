@@ -11,10 +11,10 @@ variable "name" {
 }
 
 variable "paused" {
-  description = ""
+  description = "Indicates whether the zone is only using Cloudflare DNS services."
   type        = bool
   validation {
-    condition     = contains(["true", "false"], lower(tostring(var.proxied)))
+    condition     = contains(["true", "false"], lower(tostring(var.paused)))
     error_message = "Parameter must be 'true' or 'false'."
   }
   default = false

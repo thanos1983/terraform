@@ -1,37 +1,14 @@
-variable "account" {
-  description = "Account ID to manage the zone resource in."
-  type = object({
-    id = optional(string)
-  })
+variable "zone_id" {
+  description = "A Cloudflare zone_id is the unique 32-character string identifier for a specific domain (zone) in your account."
+  type = string
 }
 
-variable "name" {
-  description = "The domain name."
+variable "setting_id" {
+  description = "In Cloudflare's API and Terraform provider, setting_id is the string identifier for a specific configuration option."
   type        = string
 }
 
-variable "paused" {
-  description = ""
-  type        = bool
-  validation {
-    condition     = contains(["true", "false"], lower(tostring(var.proxied)))
-    error_message = "Parameter must be 'true' or 'false'."
-  }
-  default = false
-}
-
-variable "type" {
-  description = "A full zone implies that DNS is hosted with Cloudflare."
-  type        = bool
-  validation {
-    condition     = contains(["full", "partial", "secondary"], lower(var.type))
-    error_message = "Parameter must be 'full', 'partial' or 'secondary'."
-  }
-  default = "full"
-}
-
-variable "vanity_name_servers" {
-  description = "An array of domains used for custom name servers."
-  type        = list(string)
-  default     = []
+variable "value" {
+  description = "The type representing the configuration value assigned to a specific setting_id."
+  type        = string
 }
