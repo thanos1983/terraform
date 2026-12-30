@@ -23,4 +23,8 @@ resource "kubernetes_secret_v1" "secret" {
       create = timeouts.value.create
     }
   }
+
+  lifecycle {
+    prevent_destroy = var.prevent_destroy
+  }
 }

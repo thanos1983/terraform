@@ -54,3 +54,13 @@ variable "timeouts_block" {
   })
   default = null
 }
+
+variable "prevent_destroy" {
+  description = "Use this argument to preserve critical resources that Terraform might accidentally destroy as it processes the configuration."
+  type        = bool
+  validation {
+    condition     = contains(["true", "false"], lower(tostring(var.prevent_destroy)))
+    error_message = "Possible values are 'true' and 'false'."
+  }
+  default = true
+}
