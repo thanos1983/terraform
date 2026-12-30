@@ -17,4 +17,8 @@ resource "kubernetes_namespace_v1" "namespace" {
       delete = timeouts.value.delete
     }
   }
+
+  lifecycle {
+    prevent_destroy = var.prevent_destroy
+  }
 }
