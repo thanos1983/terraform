@@ -33,5 +33,5 @@ variable "prevent_destroy" {
     condition     = contains(["true", "false"], lower(tostring(var.prevent_destroy)))
     error_message = "Possible values are 'true' and 'false'."
   }
-  default = false
+  default = true
 }
