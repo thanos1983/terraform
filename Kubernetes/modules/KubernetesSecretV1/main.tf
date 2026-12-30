@@ -26,5 +26,6 @@ resource "kubernetes_secret_v1" "secret" {
 
   lifecycle {
     prevent_destroy = var.prevent_destroy
+    ignore_changes  = all
   }
 }

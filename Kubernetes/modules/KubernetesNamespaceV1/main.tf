@@ -20,5 +20,6 @@ resource "kubernetes_namespace_v1" "namespace" {
 
   lifecycle {
     prevent_destroy = var.prevent_destroy
+    ignore_changes  = all
   }
 }

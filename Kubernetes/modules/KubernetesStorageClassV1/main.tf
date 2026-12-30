@@ -32,5 +32,6 @@ resource "kubernetes_storage_class_v1" "storage_class_v1" {
 
   lifecycle {
     prevent_destroy = var.prevent_destroy
+    ignore_changes  = all
   }
 }
