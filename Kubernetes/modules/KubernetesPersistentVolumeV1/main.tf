@@ -9,7 +9,7 @@ resource "kubernetes_persistent_volume_v1" "persistent_volume" {
   }
 
   dynamic "spec" {
-    for_each = var.spec_block[*]
+    for_each = var.spec_blocks
     content {
       access_modes = spec.value.access_modes
       capacity     = spec.value.capacity
