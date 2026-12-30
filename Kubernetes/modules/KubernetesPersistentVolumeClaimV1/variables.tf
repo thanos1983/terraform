@@ -9,7 +9,7 @@ variable "metadata_block" {
   })
 }
 
-variable "spec_block" {
+variable "spec_blocks" {
   description = "Spec of the persistent volume owned by the cluster."
   type = object({
     access_modes = set(string)

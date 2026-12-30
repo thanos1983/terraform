@@ -11,7 +11,7 @@ resource "kubernetes_persistent_volume_claim_v1" "persistent_volume_claim" {
   }
 
   dynamic "spec" {
-    for_each = var.spec_block[*]
+    for_each = var.spec_blocks
     content {
       access_modes = spec.value.access_modes
 
