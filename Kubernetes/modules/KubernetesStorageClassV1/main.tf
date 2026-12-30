@@ -29,9 +29,4 @@ resource "kubernetes_storage_class_v1" "storage_class_v1" {
   parameters          = var.parameters
   reclaim_policy      = var.reclaim_policy
   volume_binding_mode = var.volume_binding_mode
-
-  lifecycle {
-    prevent_destroy = var.prevent_destroy
-    ignore_changes  = all
-  }
 }

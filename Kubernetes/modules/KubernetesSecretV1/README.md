@@ -21,7 +21,6 @@ module "kubernetes_secret_<project>" {
 - type (Optional)
 - immutable (Optional)
 - wait_for_service_account_token (Optional)
-- prevent_destroy (Optional)
 ```
 
 ### Output:

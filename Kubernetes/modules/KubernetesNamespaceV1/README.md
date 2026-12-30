@@ -27,7 +27,6 @@ module "kubernetes_namespace_<project>" {
 ```bash
 - metadata_block (Required)
 - wait_for_default_service_account (Optional)
-- prevent_destroy (Optional)
 ```
 
 ### Output:
