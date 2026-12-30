@@ -16,7 +16,7 @@ module "kubernetes_persistent_volume_<project>" {
 
 ```bash
 - metadata_block (Required)
-- spec_block (Required)
+- spec_blocks (Required)
 ```
 
 ### Example Usage
